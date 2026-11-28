@@ -2193,16 +2193,14 @@ llm:
   auto_upgrade: false  # never auto-upgrade without regression suite pass
 ```
 
-### 23.4 A/B Testing
+### 23.4 ~~A/B Testing~~ — REMOVED (Phase 0.25 Expert Review)
 
-Saat modifying prompt:
-```
-1. Deploy new prompt as "variant B" (10% traffic)
-2. Run 1 week of engagements
-3. Compare: hypothesis precision, finding quality, token usage
-4. If B > A: promote to 100%
-5. If B ≤ A: revert
-```
+> **Decision**: A/B testing infrastructure removed from scope. At current scale (single-operator
+> tool), the overhead of maintaining traffic splitting, variant tracking, and statistical
+> significance calculations exceeds the benefit. Prompt improvements are validated via the
+> benchmark framework (§24) and golden pair regression suite instead.
+>
+> If multi-operator deployment is considered in the future, revisit A/B testing at that point.
 
 ---
 
