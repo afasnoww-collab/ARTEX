@@ -2950,3 +2950,43 @@ Codebase: **143 Go files, ~27k LOC, 22 packages, 298 test functions**
 - Pentester can run complete engagement from CLI: **DONE** (scan → review → report → export)
 
 Estimated remaining for Phase 0.5: ~1 week (profile flag + live Juice Shop validation run)
+
+### Phase 0.75 Impact — Infrastructure Built
+
+Codebase: **150 Go files, ~28k LOC, 22 packages, 310 test functions**
+
+**Tier 2 Benchmark Targets** — DONE
+- Juice Shop v17 (33 known vulns): **DONE**
+- DVWA v1.10 (19 known vulns): **DONE** (`benchmark/dvwa_vulns.go`)
+- WebGoat v2023.8 (20 known vulns): **DONE** (`benchmark/webgoat_vulns.go`)
+- docker-compose for all three: **DONE**
+
+**Validation Gate** — DONE
+- 7-criteria gate evaluator: **DONE** (`benchmark/gate.go`)
+- `phantom validate` command: **DONE** (`cmd/phantom/validate_cmd.go`)
+- ComputeGateMetrics from engagement data: **DONE**
+- FormatGateResult human-readable output: **DONE**
+- Gate tests (6 tests): **DONE**
+
+**Coverage Entropy** — DONE
+- Shannon entropy tracker: **DONE** (`phantom/entropy.go`)
+- Tunnel vision detection (>30% threshold): **DONE**
+- Integrated into engine Run loop: **DONE**
+- Coverage report in EngineResult: **DONE**
+- Entropy tests (6 tests): **DONE**
+
+**SSO Redirect Detection** — DONE
+- 15 SSO/OAuth URL patterns: **DONE** (`phantomguard/client.go`)
+- Query parameter detection (redirect_uri, SAMLRequest): **DONE**
+- ErrSSORedirect sentinel error: **DONE**
+
+**Gate Criteria Status** (all require live benchmark runs):
+- Precision >70%: **PENDING** (needs Tier 2 runs)
+- Novelty >1: **PENDING**
+- Cost/finding <$30: **PENDING**
+- Time-to-first <2h: **PENDING**
+- Review time <15min: **PENDING**
+- Remediation rate >80%: **PENDING**
+- User satisfaction (5 testers): **PENDING**
+
+Estimated remaining for Phase 0.75: ~2-3 weeks (live benchmark runs + iteration)
