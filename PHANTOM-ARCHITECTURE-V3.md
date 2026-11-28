@@ -2990,3 +2990,40 @@ Codebase: **150 Go files, ~28k LOC, 22 packages, 310 test functions**
 - User satisfaction (5 testers): **PENDING**
 
 Estimated remaining for Phase 0.75: ~2-3 weeks (live benchmark runs + iteration)
+
+### Phase 1.0 Impact — Foundation + TUI Launch
+
+Codebase: **157 Go files, ~29.3k LOC, 23 packages, 335 test functions**
+
+**TUI (bubbletea + lipgloss)** — DONE
+- NIGHTFALL design system: **DONE** (`tui/theme.go`)
+- 4 views: Dashboard, Scan, Findings, Review: **DONE** (`tui/app.go`)
+- Engine event bridge (hypothesis/finding/round streaming): **DONE** (`tui/bridge.go`)
+- Finding review with cognitive forcing questions: **DONE**
+- `phantom scan --tui <target>`: **DONE** (`cmd/phantom/scan.go`)
+- TUI tests (8 tests): **DONE**
+
+**Scan Profile System** — DONE
+- 5 built-in profiles: bug_bounty, recon, demo, deep, stealth: **DONE** (`phantomcfg/profile.go`)
+- `--profile` flag with explicit override support: **DONE**
+- Profile tests (7 tests): **DONE**
+
+**Import: subfinder JSON + OpenAPI spec** — DONE
+- Subfinder JSONL parser (host/source extraction): **DONE** (`cmd/phantom/import_cmd.go`)
+- OpenAPI/Swagger parser (JSON + YAML, all methods/paths): **DONE**
+- Auto-detection for both formats: **DONE**
+- Import tests (10 tests): **DONE**
+
+**Engine Event System** — DONE
+- EventCallback interface: **DONE** (`phantom/types.go`)
+- 3 event types: Hypothesis, Finding, RoundComplete: **DONE**
+- Zero-overhead when no callback set: **DONE**
+- Emissions wired into engine Run loop: **DONE**
+
+**Hybrid Execution** — ALREADY DONE (prior phases)
+- 5 deterministic verifiers (IDOR, SQLi, XSS, SSRF, auth bypass): **DONE**
+- Guided Payload Mutation Engine: **DONE**
+- Feedback loop with anti-patterns: **DONE**
+- Composite confidence scoring: **DONE**
+
+**Phase 1.0 Deliverable**: `phantom scan target.com --profile bug_bounty --tui` ✓
