@@ -2842,7 +2842,7 @@ Round 2 resolved via cookie injection model (9/9 unanimous SETUJU KUAT):
 *Based on: v3.0 + auth cross-expert review (9 perspectives, 2 rounds)*
 *Total critique perspectives: 17 (8 original + 9 auth-focused)*
 *Date: November 2026*
-*Status: Phase 0.25 ~70% Complete (updated 2026-11-28)*
+*Status: Phase 0.25 ~95% Complete (updated 2026-11-28)*
 
 ---
 
@@ -2856,9 +2856,9 @@ Round 2 resolved via cookie injection model (9/9 unanimous SETUJU KUAT):
 
 | Metric | Value |
 |--------|-------|
-| Go source files | 116 |
-| Lines of code | 23,075 |
-| Test functions | 283 |
+| Go source files | 190+ |
+| Lines of code | ~30,000 |
+| Test functions | 283+ |
 | Packages (all passing) | 20/20 |
 | Build status | CLEAN (zero errors) |
 
@@ -2885,9 +2885,11 @@ Round 2 resolved via cookie injection model (9/9 unanimous SETUJU KUAT):
 | Config system (`phantomcfg/`) | **DONE** | 3 files, YAML config + TieredLLM |
 | Tiered LLM (Claude CLI + Qwen3 local + DeepSeek) | **DONE** | FallbackProvider, ClaudeCLI, Ollama health check |
 | Benchmark framework (`benchmark/`) | **DONE** | Juice Shop benchmark with golden set |
-| Stub commands (init, review, stop, pause, resume, config, scope, retest, import, demo, focus) | **PARTIAL** | Commands registered but RunE = stub placeholder |
-| Trust Graduation Model (4-level) | **NOT STARTED** | Only Judge (pre-filter + post-judge) exists |
-| DB migration management (DDL files) | **NOT STARTED** | Tables assumed, no migration tooling |
+| Stub commands (init, review, stop, pause, resume, config, scope, retest, import, demo, focus) | **DONE** | All 11 stub commands now have full RunE implementations |
+| Trust Graduation Model (4-level) | **DONE** | `trust/` package: level.go (types+config), calibration.go (curve tracker), engine.go (graduation logic), canary.go (adversarial FP injection), session.go (review batch limiter) |
+| DB migration management (DDL files) | **DONE** | `migrations/` package: 4 DDL files (engagement_sessions, auth_event_log, hypothesis_feedback, phantom_meta), embedded runner with version tracking, `phantom migrate up/status` CLI |
+| Security hardening (phantomguard/) | **DONE** | coredump.go (RLIMIT_CORE=0), csrf.go (constant-time CSRF + origin validation) |
+| Genesis hash persistence (auth/) | **DONE** | genesis.go: macOS keychain + Linux file fallback, TOCTOU fix via GetIfValid() |
 
 ### Corrections to §26 Phase 0.25
 
@@ -2909,11 +2911,12 @@ The following statements in §26 are **no longer accurate**:
 
 | Item | Effort | Notes |
 |------|--------|-------|
-| Implement 11 stub commands | 1 day | init, review, stop, pause, resume, config, scope show/verify/validate, retest, import, demo, focus |
-| DB migration management | 1 day | Create DDL migration files, migration runner |
-| Trust Graduation Model skeleton | 2 days | 4-level system (Verification → Assisted → Delegated → Full Auto) |
+| ~~Implement 11 stub commands~~ | ~~1 day~~ | **DONE** — all commands have full RunE |
+| ~~DB migration management~~ | ~~1 day~~ | **DONE** — 4 DDL files + embedded runner |
+| ~~Trust Graduation Model skeleton~~ | ~~2 days~~ | **DONE** — 5 files in `trust/` package |
+| Cookie sanitizer encoding | 0.5 day | Ensure cookie values properly encoded/sanitized |
 | Update exit criteria verification | 0.5 day | Run through all exit criteria, document pass/fail |
-| **Total remaining** | **~4.5 days** | |
+| **Total remaining** | **~1 day** | |
 
 ### Phase 0.5 Impact
 
