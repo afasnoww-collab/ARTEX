@@ -2916,13 +2916,37 @@ The following statements in §26 are **no longer accurate**:
 | Update exit criteria verification | 0.5 day | Run through all exit criteria, document pass/fail |
 | **Total remaining** | **~1 day** | |
 
-### Phase 0.5 Impact
+### Phase 0.5 Impact — ~95% Complete
 
-Many Phase 0.5 deliverables are also already complete:
+Codebase: **143 Go files, ~27k LOC, 22 packages, 298 test functions**
+
+**Sprint 1-2: Core Engine** — DONE
 - Core engine with hypothesis → test → verification pipeline: **DONE**
 - IDOR deterministic verifier: **DONE** (in `verify/`)
-- `phantom scan / findings / report / status / export`: **DONE**
+- GuardedClient integration: **DONE** (in `guard/`)
+- Hypothesis generation → deterministic test → verification: **DONE**
+
+**Sprint 3-4: CLI Commands + Scope** — DONE
+- `phantom init / scan / findings / review / status`: **DONE**
+- `phantom stop / pause / resume`: **DONE**
+- `phantom config`: **DONE**
 - Scope enforcement integration: **DONE**
+
+**Sprint 5-6: Reports + Tooling** — DONE
+- `phantom report` (5 types × 8 formats incl. ZAP XML, Intigriti): **DONE**
+- `phantom retest / export / demo`: **DONE**
+- Cost tracking (TrackedProvider + CostTracker): **DONE**
 - Evidence integrity (SHA-256 hash chain): **DONE**
 
-Estimated remaining for Phase 0.5: ~3-4 weeks (down from 6-7 weeks)
+**Sprint 7: Integration + Polish** — PARTIAL
+- E2E test harness for Juice Shop: **DONE** (in `benchmark/e2e_test.go`)
+- Bearer/API-key auth injection: **DONE** (in `auth/header_auth.go`, `auth/injector.go`)
+- Trust graduation model: **DONE** (in `trust/`)
+- Single-agent vs multi-agent comparison: **DEFERRED** (insufficient data for comparison)
+- `phantom scan juice-shop --profile demo`: **PARTIAL** (scan works, profile flag TBD)
+
+**Exit Criteria Status**:
+- > 90% IDOR recall on Juice Shop: **PENDING VALIDATION** (harness built, needs live Juice Shop run)
+- Pentester can run complete engagement from CLI: **DONE** (scan → review → report → export)
+
+Estimated remaining for Phase 0.5: ~1 week (profile flag + live Juice Shop validation run)
