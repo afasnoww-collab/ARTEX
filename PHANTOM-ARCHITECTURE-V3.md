@@ -3151,3 +3151,61 @@ Codebase: **191 Go files, ~36k LOC, 30 packages, 438 test functions**
 - Tier 3.5 tests (18 tests): **DONE**
 
 **Phase 2.5 Deliverable**: Differential & timing analysis, protocol fuzzing, domain-aware testing, KB maturation, compliance mapping, SQLite offline, Tier 3.5 seeded evaluation ✓
+
+### Phase 3.0 Impact — Behavioral Anomaly, Binary Boundary, KB Sharing, Auto Mode, Continuous Improvement, Attestation
+
+Codebase: **203 Go files, ~39k LOC, 34 packages, 512 test functions**
+
+**Behavioral Anomaly Engine** — DONE
+- Rate limit consistency detection across HTTP methods: **DONE** (`phantom/anomaly/engine.go`)
+- Auth decay detection with progressively weaker tokens: **DONE**
+- Error pattern analysis for verbose error disclosure: **DONE**
+- Timing cluster detection for bimodal distribution: **DONE**
+- Response fingerprint comparison for behavioral drift: **DONE**
+- 6 anomaly types: rate_limit, auth_decay, error_pattern, timing_cluster, fingerprint_drift, behavioral: **DONE**
+- FormatAnomalies human-readable output: **DONE**
+- Anomaly engine tests (17 tests): **DONE**
+
+**Binary Boundary Testing** — DONE
+- 32 probes across 5 categories: **DONE** (`phantom/boundary/engine.go`)
+- Integer overflow/underflow: int32/int64 boundary values: **DONE**
+- Format string probes: %s, %x, %n, %p detection: **DONE**
+- Type confusion: null, boolean, nested object injection: **DONE**
+- Buffer boundary: oversized strings, repeated patterns: **DONE**
+- Anomaly detection: overflow indicators, stack traces, format string processing, size anomalies: **DONE**
+- Boundary engine tests (12 tests): **DONE**
+
+**Community Knowledge Sharing (KB Export/Import)** — DONE
+- ExportKB: techniques, conditions, links, outcomes to portable JSON bundle: **DONE** (`kb/share.go`)
+- ImportKB: merge by source_id (skip existing, insert new), transactional: **DONE**
+- WriteBundle/ReadBundle: JSON file I/O with version validation: **DONE**
+- ExportBundle, ImportResult types: **DONE**
+- KB sharing tests (7 tests): **DONE**
+
+**Full Auto Mode (Lab/CTF Only)** — DONE
+- Controller with Activate/Deactivate/Pause/Resume state machine: **DONE** (`phantom/automode/controller.go`)
+- Safety gates: RequireLabScope, production URL detection (isProductionLikely): **DONE**
+- ShouldContinue: checks context, mode, rounds, findings, duration limits: **DONE**
+- DefaultConfig: 50 rounds, 8h duration, 200 findings, 2s pause, require lab scope: **DONE**
+- FormatStatus human-readable output: **DONE**
+- Auto mode tests (18 tests): **DONE**
+
+**Continuous Improvement from Engagement Data** — DONE
+- Technique success rate analysis and weight tuning: **DONE** (`phantom/improve/engine.go`)
+- Boost threshold 0.7, penalty threshold 0.2: **DONE**
+- Weight clamped between 0.1 and 5.0: **DONE**
+- ClassPerformance aggregation, TopPerformers/Underperformers: **DONE**
+- FormatReport human-readable improvement report: **DONE**
+- Improvement engine tests (12 tests): **DONE**
+
+**Compliance/Attestation Report Generator** — DONE
+- GenerateAttestation: full compliance report from findings: **DONE** (`phantom/export/attestation.go`)
+- SOC2 (7 controls: CC6.1-CC6.7, CC7.1-CC7.2) framework attestation: **DONE**
+- PCI-DSS (6 controls: Req 1/3/6/7/8/11) framework attestation: **DONE**
+- Per-control pass/fail with finding references: **DONE**
+- Executive summary with overall risk assessment: **DONE**
+- CWE-specific remediation text for 15 common CWEs: **DONE**
+- FormatAttestation human-readable report: **DONE**
+- Attestation report tests (8 tests): **DONE**
+
+**Phase 3.0 Deliverable**: Behavioral anomaly detection, binary boundary testing, KB community sharing, full auto mode (lab/CTF), continuous improvement, SOC2+PCI-DSS attestation reports ✓
