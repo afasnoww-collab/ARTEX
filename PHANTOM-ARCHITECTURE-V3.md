@@ -3073,3 +3073,55 @@ Codebase: **168 Go files, ~31.3k LOC, 25 packages, 353 test functions**
 
 **Phase 2.0 Deliverable**: `phantom scan target.com --mode investigate --profile bug_bounty` ✓
 `phantom chains`, `phantom watch`, `phantom trust` ✓
+
+### Phase 3.0 Impact — Differential Analysis, Timing Engine, KB Maturation, Compliance, SQLite Offline
+
+Codebase: **181 Go files, ~34k LOC, 28 packages, 388 test functions**
+
+**Differential Analysis Engine** — DONE
+- Multi-sample baseline vs payload HTTP response comparison: **DONE** (`phantom/differential/engine.go`)
+- 6 diff types: status code, body length, content, headers, timing, reflection: **DONE**
+- Configurable anomaly threshold and sample count (WithSamples, WithAnomalyThreshold): **DONE**
+- FormatResult human-readable output: **DONE**
+- Differential engine tests (8 tests): **DONE**
+
+**Timing Side-Channel Engine** — DONE
+- Statistical timing analysis with warmup rounds: **DONE** (`phantom/timing/engine.go`)
+- Measure single endpoint (mean, median, stddev, min, max, p95, CV): **DONE**
+- Compare two endpoints with z-score verdict (slower/faster/no_difference): **DONE**
+- CompareResults for pre-computed stats: **DONE**
+- FormatComparison output: **DONE**
+- Timing engine tests (8 tests): **DONE**
+
+**Additional Verifiers** — DONE
+- Request Smuggling (CWE-444): CL/TE desync probe, follow-up poisoning detection: **DONE** (`phantom/verify/smuggling.go`)
+- Cache Poisoning (CWE-349): 4 unkeyed header probes, 3-step cache verification with canary: **DONE** (`phantom/verify/cache_poison.go`)
+- Deserialization (CWE-502): Java/PHP/Python/.NET probes, error marker + timing anomaly detection: **DONE** (`phantom/verify/deserialization.go`)
+- 8 total verifiers in DefaultRegistry: **DONE** (`phantom/verify/registry.go`)
+
+**KB Maturation** — DONE
+- Engagement outcome tracking table (kb_engagement_outcomes): **DONE** (`kb/maturation.go`)
+- RecordOutcome, RecordOutcomeBatch for technique results: **DONE**
+- TechniqueEffectiveness — success rate + confidence scoring per technique: **DONE**
+- VulnClassEffectiveness — aggregated success rates per vuln class: **DONE**
+- TopTechniquesForClass — best-performing techniques for a given class: **DONE**
+- MaturationSummary — overall stats: **DONE**
+- Auto-wired: engine records outcomes on finding write and verification failure: **DONE** (`phantom/engine.go`)
+- KB maturation tests (7 tests): **DONE**
+
+**Compliance Mapping** — DONE
+- SOC2 Trust Service Criteria mapping (14 CWEs → CC6.x/CC7.x controls): **DONE** (`phantom/export/compliance.go`)
+- PCI-DSS v4.0 mapping (14 CWEs → Req 1/3/6/7/8/11 controls): **DONE**
+- EnrichWithCompliance — add controls to findings: **DONE**
+- ComplianceSummary — framework → violated controls aggregation: **DONE**
+- Compliance tests (6 tests): **DONE**
+
+**SQLite Offline Mode** — DONE
+- Pure-Go SQLite driver (modernc.org/sqlite) for offline operation: **DONE** (`phantom/offline/sqlite.go`)
+- Full schema: KB, maturation, explorations, nodes, edges, trust: **DONE**
+- WAL mode + busy timeout for concurrent access: **DONE**
+- IsSQLite DSN detection: **DONE**
+- DatabaseConfig.Driver field ("postgres" or "sqlite"): **DONE** (`phantomcfg/config.go`)
+- SQLite offline tests (6 tests): **DONE**
+
+**Phase 3.0 Deliverable**: Differential & timing analysis for advanced detection, KB learns from engagement outcomes, compliance-aware reporting, fully offline operation via SQLite ✓
