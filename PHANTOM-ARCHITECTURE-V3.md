@@ -3027,3 +3027,49 @@ Codebase: **157 Go files, ~29.3k LOC, 23 packages, 335 test functions**
 - Composite confidence scoring: **DONE**
 
 **Phase 1.0 Deliverable**: `phantom scan target.com --profile bug_bounty --tui` ✓
+
+### Phase 2.0 Impact — Chain Discovery, Defense Bypass, Watch Mode, Report Engine
+
+Codebase: **168 Go files, ~31.3k LOC, 25 packages, 353 test functions**
+
+**Chain Discovery Engine** — DONE
+- Multi-hop exploit chain detection via DFS graph traversal: **DONE** (`phantom/chain/discovery.go`)
+- Hypothetical chain steps for missing findings: **DONE**
+- Severity escalation across chains: **DONE**
+- `phantom chains --max-depth N`: **DONE** (`cmd/phantom/chains_cmd.go`)
+- Chain discovery tests (8 tests): **DONE**
+
+**Adaptive Defense Bypass Module** — DONE
+- Technique success/failure tracking with historical ranking: **DONE** (`phantom/waf/adaptive.go`)
+- Automatic pruning of 0% success techniques: **DONE**
+- Best technique selection per vuln class: **DONE**
+- Bypass report with per-technique stats: **DONE**
+
+**Watch Mode** — DONE
+- Event-driven continuous monitoring with 4 trigger types: **DONE** (`phantom/watch/watch.go`)
+- Budget enforcement (monthly token + request caps): **DONE**
+- Target management and event log: **DONE**
+- `phantom watch --target URL --interval 24h`: **DONE** (`cmd/phantom/watch_cmd.go`)
+- Watch mode tests (7 tests): **DONE**
+
+**Report Engine** — DONE
+- 5 platform outputs: HackerOne, Bugcrowd, Intigriti, SARIF, Markdown: **DONE** (`phantom/report/engine.go`)
+- Anti-pattern checking before submission: **DONE**
+- Executive summary with severity distribution: **DONE**
+- Report engine tests (7 tests): **DONE**
+
+**Scan Modes** — DONE
+- `--mode investigate` (full hypothesis → test → verify cycle): **DONE**
+- `--mode recon` (endpoint + stack discovery only, no exploitation): **DONE**
+- `--mode chain` (re-evaluate existing findings for chains): **DONE**
+- Mode validation and engine-level branching: **DONE**
+
+**Trust Level 2-3 Graduation** — DONE
+- Trust engine wired into scan flow: **DONE** (`cmd/phantom/scan.go`)
+- `phantom trust` — graduation status display with calibration curve: **DONE** (`cmd/phantom/trust_cmd.go`)
+- `phantom trust graduate` — attempt level advancement: **DONE**
+- `phantom trust review <id> accept|reject` — record human decisions: **DONE**
+- Trust config in `~/.phantom/config.yaml`: **DONE** (`phantomcfg/config.go`)
+
+**Phase 2.0 Deliverable**: `phantom scan target.com --mode investigate --profile bug_bounty` ✓
+`phantom chains`, `phantom watch`, `phantom trust` ✓
