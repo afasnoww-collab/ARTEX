@@ -3074,9 +3074,9 @@ Codebase: **168 Go files, ~31.3k LOC, 25 packages, 353 test functions**
 **Phase 2.0 Deliverable**: `phantom scan target.com --mode investigate --profile bug_bounty` ✓
 `phantom chains`, `phantom watch`, `phantom trust` ✓
 
-### Phase 3.0 Impact — Differential Analysis, Timing Engine, KB Maturation, Compliance, SQLite Offline
+### Phase 2.5 Impact — Differential Analysis, Timing Engine, KB Maturation, Compliance, SQLite Offline
 
-Codebase: **181 Go files, ~34k LOC, 28 packages, 388 test functions**
+Codebase: **191 Go files, ~36k LOC, 30 packages, 438 test functions**
 
 **Differential Analysis Engine** — DONE
 - Multi-sample baseline vs payload HTTP response comparison: **DONE** (`phantom/differential/engine.go`)
@@ -3124,4 +3124,30 @@ Codebase: **181 Go files, ~34k LOC, 28 packages, 388 test functions**
 - DatabaseConfig.Driver field ("postgres" or "sqlite"): **DONE** (`phantomcfg/config.go`)
 - SQLite offline tests (6 tests): **DONE**
 
-**Phase 3.0 Deliverable**: Differential & timing analysis for advanced detection, KB learns from engagement outcomes, compliance-aware reporting, fully offline operation via SQLite ✓
+**Protocol-Level Fuzzing Engine** — DONE
+- 37 HTTP probes across 5 categories (method, header, body, encoding, chunked): **DONE** (`phantom/fuzzer/engine.go`)
+- Probe categories: method fuzzing (TRACE, FAKEVERB), header abuse (oversized, null, CRLF, XFF), body oddities (GET+body, nested JSON, XXE), chunked malformed, encoding/path (traversal, double-encode, null-in-path): **DONE**
+- Anomaly detection: compares response vs baseline (500 errors, stack trace, reflected input, CRLF, path traversal): **DONE**
+- FormatCampaign human-readable output: **DONE**
+- Fuzzer engine tests (9 tests): **DONE**
+
+**Domain Knowledge Plugins** — DONE
+- Plugin interface: Name, Domain, PriorityEndpoints, BusinessRules, HighValueParams, CustomPayloads: **DONE** (`phantom/domain/plugin.go`)
+- Registry with Register, Detect (by stack hints + endpoint patterns), All: **DONE**
+- E-Commerce plugin: 10 endpoints, 6 business rules, 6 params, business_logic payloads: **DONE** (`phantom/domain/ecommerce.go`)
+- Fintech plugin: 10 endpoints, 6 business rules, 5 params, business_logic payloads: **DONE** (`phantom/domain/fintech.go`)
+- Healthcare plugin: 8 endpoints, 5 business rules, 5 params: **DONE** (`phantom/domain/healthcare.go`)
+- SaaS plugin: 10 endpoints, 6 business rules, 6 params, SSRF payloads: **DONE** (`phantom/domain/saas.go`)
+- DefaultRegistry with 4 built-in plugins: **DONE**
+- Domain plugin tests (15 tests): **DONE**
+
+**Tier 3.5 Seeded Unknown Evaluation** — DONE
+- 17 planted vulnerabilities across 6 categories: **DONE** (`benchmark/seeded.go`)
+- Categories: chained (3), business_logic (3), timing_leak (2), protocol_quirk (3), auth_edge_case (3), data_leak (3): **DONE**
+- 3 difficulty levels: easy (7), medium (6), hard (4): **DONE**
+- SeededServer mock HTTP server implementing all 17 vulnerabilities: **DONE**
+- ScoreSeeded with per-category and per-difficulty breakdown: **DONE**
+- FormatSeededResult human-readable report: **DONE**
+- Tier 3.5 tests (18 tests): **DONE**
+
+**Phase 2.5 Deliverable**: Differential & timing analysis, protocol fuzzing, domain-aware testing, KB maturation, compliance mapping, SQLite offline, Tier 3.5 seeded evaluation ✓
